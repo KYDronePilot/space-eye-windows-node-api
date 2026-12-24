@@ -1,5 +1,6 @@
+const { StartupTask, ...IDesktopWallpaper } = require('./idesktopwallpaper.node')
+
 module.exports = {
-    IDesktopWallpaper: {
-        ...require('./idesktopwallpaper.node')
-    }
+    IDesktopWallpaper,
+    StartupTask
 }

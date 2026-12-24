@@ -18,7 +18,7 @@ void IDesktopWallpaperAPI::TearDownWallpaperPointer(IDesktopWallpaper* p_wallpap
 Napi::Object IDesktopWallpaperAPI::GetMonitorDevicePathAt(const Napi::CallbackInfo& info) {
     Napi::Env env = info.Env();
     UINT monitorIndex = info[0].As<Napi::Number>().Uint32Value();
-    LPWSTR monitorPath = L"";
+    LPWSTR monitorPath = nullptr;
 
     HRESULT co_init = E_FAIL, co_create = E_FAIL, wall_res = E_FAIL;
     IDesktopWallpaper* p_wallpaper = nullptr;
@@ -28,7 +28,8 @@ Napi::Object IDesktopWallpaperAPI::GetMonitorDevicePathAt(const Napi::CallbackIn
     }
     TearDownWallpaperPointer(p_wallpaper, &co_create);
 
-    std::wstring wstr(monitorPath);
+    std::wstring wstr(monitorPath != nullptr ? monitorPath : L"");
+    CoTaskMemFree(monitorPath);
     std::u16string u16str(wstr.begin(), wstr.end());
 
     auto obj = Napi::Object::New(env);
@@ -63,7 +64,7 @@ Napi::Object IDesktopWallpaperAPI::GetWallpaper(const Napi::CallbackInfo& info) 
     Napi::Env env = info.Env();
     std::u16string monitorID_u16 = info[0].As<Napi::String>().Utf16Value();
     std::wstring monitorID(monitorID_u16.begin(), monitorID_u16.end());
-    LPWSTR wallpaper = L"";
+    LPWSTR wallpaper = nullptr;
 
     HRESULT co_init = E_FAIL, co_create = E_FAIL, wall_res = E_FAIL;
     IDesktopWallpaper* p_wallpaper = nullptr;
@@ -73,7 +74,8 @@ Napi::Object IDesktopWallpaperAPI::GetWallpaper(const Napi::CallbackInfo& info) 
     }
     TearDownWallpaperPointer(p_wallpaper, &co_create);
 
-    std::wstring wstr(wallpaper);
+    std::wstring wstr(wallpaper != nullptr ? wallpaper : L"");
+    CoTaskMemFree(wallpaper);
     std::u16string u16str(wstr.begin(), wstr.end());
 
     auto obj = Napi::Object::New(env);

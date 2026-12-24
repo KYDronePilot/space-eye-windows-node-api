@@ -1,7 +1,7 @@
 {
     "name": "space-eye-windows-node-api",
-    "version": "1.0.3",
-    "description": "Native Windows API for SpaceEye app, to set multi-monitor wallpaper images",
+    "version": "1.1.0",
+    "description": "Native Windows API for SpaceEye app, to set multi-monitor wallpaper images and control its Windows Store startup task",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "gypfile": true,
@@ -41,7 +41,7 @@
         "@types/node": "^14.0.13",
         "fs-extra": "^9.0.1",
         "gulp": "^4.0.2",
-        "node-gyp": "^7.0.0",
+        "node-gyp": "^13.2.0",
         "ts-node": "^8.10.2",
         "typescript": "^3.9.5"
     },

@@ -13,9 +13,14 @@ const DIST_ADDONS = path.join(DIST, 'addons')
 const DIST_ADDON_FILE = path.join(DIST_ADDONS, 'idesktopwallpaper.node')
 const BUILT_RELEASE_ADDON = path.join(BUILD, 'Release', 'idesktopwallpaper.node')
 
+// The path variable is named `Path` on Windows
+const PATH_KEY = Object.keys(process.env).find(key => key.toUpperCase() === 'PATH') ?? 'PATH'
+
 const defaultSpawnOptions: SpawnOptions = {
+    // The rest of the environment is passed on because node-gyp needs it to find Visual Studio
     env: {
-        PATH: EXTENDED_PATH
+        ...process.env,
+        [PATH_KEY]: EXTENDED_PATH
     },
     stdio: 'inherit',
     shell: true
