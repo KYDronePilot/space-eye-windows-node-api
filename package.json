@@ -37,10 +37,10 @@
     "homepage": "https://github.com/KYDronePilot/space-eye-windows-node-api",
     "devDependencies": {
         "@types/fs-extra": "^9.0.6",
-        "@types/gulp": "^4.0.7",
+        "@types/gulp": "^4.0.18",
         "@types/node": "^14.0.13",
         "fs-extra": "^9.0.1",
-        "gulp": "^4.0.2",
+        "gulp": "^5.0.1",
         "node-gyp": "^13.2.0",
         "ts-node": "^8.10.2",
         "typescript": "^3.9.5"
