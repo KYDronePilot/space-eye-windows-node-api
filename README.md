@@ -1,8 +1,8 @@
 # SpaceEye Windows Node API
 
 Native Windows API for [SpaceEye app](https://github.com/KYDronePilot/SpaceEye),
-to set multi-monitor wallpaper images and control its Windows Store startup
-task.
+to set multi-monitor wallpaper images, control its Windows Store startup task
+and request Store reviews.
 
 ## Info
 
@@ -35,6 +35,41 @@ if (state === StartupTask.StartupTaskState.disabled) {
     await StartupTask.Disable('MyStartupTask')
 }
 ```
+
+## Store review
+
+`StoreReview.RequestRateAndReview` shows the Microsoft Store's dialog for rating
+and reviewing the app, with the WinRT
+[`StoreContext.RequestRateAndReviewAppAsync`](https://learn.microsoft.com/en-us/uwp/api/windows.services.store.storecontext.requestrateandreviewappasync)
+method. It takes the handle of the window that owns the dialog, which is what
+`getNativeWindowHandle` of an Electron `BrowserWindow` returns, and resolves
+once the customer has closed the dialog.
+
+```ts
+import { StoreReview } from 'space-eye-windows-node-api'
+
+const result = await StoreReview.RequestRateAndReview(window.getNativeWindowHandle())
+if (result.status === StoreReview.StoreRateAndReviewStatus.succeeded) {
+    // The customer submitted a rating or review
+}
+```
+
+The result has the same values as the WinRT
+[`StoreRateAndReviewResult`](https://learn.microsoft.com/en-us/uwp/api/windows.services.store.storerateandreviewresult)
+class:
+
+- `status`: `succeeded` (0), `canceledByUser` (1), `networkError` (2) or
+  `error` (3).
+- `wasUpdated`: whether the request ended with the rating or review being
+  updated.
+- `extendedError`: the error code of the request (an `HRESULT`), which is 0 if
+  nothing went wrong.
+
+The dialog only works in an app installed from the Microsoft Store, on Windows
+10 version 1809 or later. Otherwise the call rejects with an `HResultError`. It
+rejects with a `TypeError` if the window handle isn't a `Buffer` long enough to
+hold one. Call it on the app's UI thread, which is where the main process of an
+Electron app runs its JavaScript.
 
 The package ships a prebuilt x64 binary, so nothing is compiled on install.
 
