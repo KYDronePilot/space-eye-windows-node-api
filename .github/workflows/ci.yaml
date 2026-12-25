@@ -1,10 +1,12 @@
 name: Build
 
-# Builds on every push to master. Also publishes to npm when a `v*` tag is pushed.
+# Builds on pull requests and on every push to master. Also publishes to npm when a `v*` tag is
+# pushed.
 on:
   push:
     branches: [master]
     tags: [v*]
+  pull_request:
 
 permissions:
   contents: read
