@@ -11,7 +11,8 @@
             "sources": [
                 "cpp/main.cpp",
                 "cpp/idesktopwallpaper.cpp",
-                "cpp/startuptask.cpp"
+                "cpp/startuptask.cpp",
+                "cpp/storereview.cpp"
             ],
             "include_dirs": [
                 "<!@(node -p \"require('node-addon-api').include\")"

@@ -1,7 +1,7 @@
 {
     "name": "space-eye-windows-node-api",
-    "version": "1.1.0",
-    "description": "Native Windows API for SpaceEye app, to set multi-monitor wallpaper images and control its Windows Store startup task",
+    "version": "1.2.0",
+    "description": "Native Windows API for SpaceEye app, to set multi-monitor wallpaper images, control its Windows Store startup task and request Store reviews",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "gypfile": true,
